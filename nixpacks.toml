@@ -1,11 +1,9 @@
 [phases.setup]
-nixPkgs = ['nodejs_22']
-
-[phases.install]
-cmds = ['npm ci']
+nixPkgs = ["nodejs_22"]
 
 [phases.build]
-cmds = ['npm run build']
+cmds = ["npm ci", "npm run build"]
 
-[start]
-cmd = 'npx serve dist -l 3000'
+# CRITICAL: This tells Nixpacks where your static files live.
+[static]
+path = "dist"
